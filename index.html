@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Correspondence — a shared page no server owns</title>
+<meta name="description" content="A local-first shared document. Edit together, edit offline, and it always agrees with itself — peer-to-peer, conflict-free, no server. The correspondence layer from You Cannot Eat Code, made real.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%2314171F"/><rect x="10" y="10" width="12" height="12" transform="rotate(45 16 16)" fill="%23C6A77A"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar">
+  <div class="brand">The Correspondence<small>Recording method · letters → CRDT</small></div>
+  <span class="stat" id="net"><span class="dot off"></span> offline</span>
+  <span class="stat"><span class="dot"></span> <span class="peers" id="peers">1</span> on this page</span>
+  <span class="stat" id="saved">saved on this device</span>
+  <button class="btn-ghost btn" id="copy">Copy invite link</button>
+  <button class="btn-ghost btn" id="new">New page</button>
+</div>
+
+<main>
+  <p class="lede">A shared page no server owns. Edit together. Edit offline. It always agrees with itself.</p>
+  <textarea id="doc" placeholder="Start writing. Share the invite link and others edit this same page — live, or offline and merged later. The town's minutes, an agenda, a letter that takes itself seriously."></textarea>
+  <p class="note">
+    Your text lives <b>on this device first</b> (it works with the network off) and syncs <b>peer-to-peer</b> —
+    no server holds it. When two people edit at once, it merges with <b>no referee</b> (a conflict-free
+    replicated data type — the 1776 committees of correspondence, in code).
+    The signaling server only helps browsers find each other; it never sees a word you write.
+    <a href="https://github.com/michaelditter/the-correspondence#cross-device">Run your own signaling →</a>
+  </p>
+</main>
+
+<footer>
+  <a href="https://github.com/michaelditter/the-correspondence">Open source on GitHub</a> ·
+  built for <a href="https://youcannoteat.codes">You Cannot Eat Code</a> ·
+  the correspondence layer, made real
+</footer>
+
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{
+  "imports": {
+    "yjs": "https://esm.sh/yjs@13.6.18",
+    "y-webrtc": "https://esm.sh/y-webrtc@10.3.0?external=yjs",
+    "y-indexeddb": "https://esm.sh/y-indexeddb@9.0.12?external=yjs"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

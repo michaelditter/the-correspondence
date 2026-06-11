@@ -1,0 +1,57 @@
+/* The Correspondence — Federal Brass (from the You Cannot Eat Code system) */
+:root {
+  --navy: #1B1F2B; --navy-deep: #14171F; --navy-soft: #262B39;
+  --brass: #C6A77A; --brass-bright: #D9BC8C; --brass-deep: #A8895E;
+  --parch: #E8E1D2; --parch-deep: #D3C9B3;
+  --oxblood: #7C3A2D; --verd: #4F7A6A;
+  --rule: color-mix(in srgb, var(--brass) 55%, transparent);
+  --rule-faint: color-mix(in srgb, var(--brass) 22%, transparent);
+  --panel: color-mix(in srgb, var(--navy-soft) 80%, transparent);
+  --disp: "Playfair Display", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --body: Georgia, "Source Serif 4", serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--navy-deep); color: var(--parch);
+  font-family: var(--body); line-height: 1.6;
+  display: flex; flex-direction: column;
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--parch) 3%, transparent) 0 1px, transparent 1px 3px);
+}
+::selection { background: var(--brass); color: var(--navy-deep); }
+a { color: var(--brass-bright); }
+
+.bar {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center;
+  padding: .9rem 1.25rem; border-bottom: 1px solid var(--rule-faint); background: var(--navy);
+}
+.bar .brand { font-family: var(--disp); font-weight: 700; font-size: 1.25rem; margin-right: auto; letter-spacing: .01em; }
+.bar .brand small { font-family: var(--mono); font-weight: 400; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--brass); display: block; }
+.stat { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--parch-deep); display: flex; align-items: center; gap: .45em; }
+.dot { width: 8px; height: 8px; transform: rotate(45deg); background: var(--brass-deep); display: inline-block; }
+.dot.live { background: var(--verd); filter: brightness(1.5); }
+.dot.off { background: var(--oxblood); filter: brightness(1.4); }
+.btn {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: .55em 1em; cursor: pointer; color: var(--navy-deep); background: var(--brass);
+  border: 1px solid var(--brass); transition: background .18s;
+}
+.btn:hover { background: var(--brass-bright); }
+.btn-ghost { background: transparent; color: var(--brass-bright); }
+.btn-ghost:hover { background: var(--brass); color: var(--navy-deep); }
+
+main { flex: 1; display: flex; flex-direction: column; max-width: 60rem; width: 100%; margin: 0 auto; padding: 1.25rem; gap: .75rem; }
+.lede { font-family: var(--disp); font-style: italic; font-size: 1.1rem; color: var(--parch-deep); margin: .25rem 0 0; }
+#doc {
+  flex: 1; min-height: 55vh; width: 100%; resize: none;
+  font-family: var(--body); font-size: 1.15rem; line-height: 1.7; color: var(--parch);
+  background: var(--navy); border: 1.5px solid var(--rule); padding: 1.5rem;
+}
+#doc:focus { outline: 1px solid var(--brass); outline-offset: -1px; }
+.note { font-family: var(--mono); font-size: .72rem; color: var(--parch-deep); line-height: 1.7; border-top: 1px solid var(--rule-faint); padding-top: .9rem; }
+.note b { color: var(--brass-bright); font-weight: 400; }
+.peers { font-variant-numeric: tabular-nums; }
+.toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--navy-soft); border: 1px solid var(--rule); color: var(--parch); font-family: var(--mono); font-size: .74rem; padding: .6em 1.2em; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.toast.on { opacity: 1; }
+footer { text-align: center; font-family: var(--mono); font-size: .68rem; color: var(--parch-deep); letter-spacing: .06em; padding: 1rem; border-top: 1px solid var(--rule-faint); }

@@ -1,0 +1,10 @@
+{
+  "name": "the-correspondence",
+  "version": "1.0.0",
+  "description": "A local-first, peer-to-peer shared document (CRDT) — no server, offline, conflict-free. The correspondence layer from You Cannot Eat Code, made real.",
+  "scripts": { "serve": "python3 -m http.server 4556" },
+  "keywords": ["crdt", "yjs", "local-first", "p2p", "collaboration", "youcannoteat"],
+  "author": "Michael Ditter",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/michaelditter/the-correspondence" }
+}
