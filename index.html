@@ -6,9 +6,7 @@
 <title>The Correspondence — a shared page no server owns</title>
 <meta name="description" content="A local-first shared document. Edit together, edit offline, and it always agrees with itself — peer-to-peer, conflict-free, no server. The correspondence layer from You Cannot Eat Code, made real.">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%2314171F"/><rect x="10" y="10" width="12" height="12" transform="rotate(45 16 16)" fill="%23C6A77A"/></svg>'>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,6 +16,7 @@
   <span class="stat"><span class="dot"></span> <span class="peers" id="peers">1</span> on this page</span>
   <span class="stat" id="saved">saved on this device</span>
   <button class="btn-ghost btn" id="copy">Copy invite link</button>
+  <button class="btn-ghost btn" id="download">Download .txt</button>
   <button class="btn-ghost btn" id="new">New page</button>
 </div>
 
@@ -43,9 +42,9 @@
 <script type="importmap">
 {
   "imports": {
-    "yjs": "https://esm.sh/yjs@13.6.18",
-    "y-webrtc": "https://esm.sh/y-webrtc@10.3.0?external=yjs",
-    "y-indexeddb": "https://esm.sh/y-indexeddb@9.0.12?external=yjs"
+    "yjs": "./vendor/yjs.js",
+    "y-webrtc": "./vendor/y-webrtc.js",
+    "y-indexeddb": "./vendor/y-indexeddb.js"
   }
 }
 </script>
